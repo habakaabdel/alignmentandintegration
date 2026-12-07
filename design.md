@@ -1,6 +1,99 @@
+---
+version: alpha
+name: Alignment Integration
+description: Warm linen ground, soft charcoal type, deep sage marks. These are the default tokens on :root in styles.css; the page themes and every rule are in the sections below.
+colors:
+  primary: "#2d4a3e"
+  primary-deep: "#1d332a"
+  secondary: "#3a5a40"
+  neutral: "#f7f6f2"
+  surface: "#ffffff"
+  surface-deep: "#f0eee7"
+  on-surface: "#1c1d1c"
+  on-surface-muted: "#5e605d"
+  on-surface-navy: "#1a1f2e"
+  trace-raw: "#2f4e7a"
+  line: "#d8d6ce"
+  line-strong: "#717d76"
+  line-soft: "#e8e6e1"
+  sage: "#7c9082"
+  sage-deep: "#637468"
+  tint-sage: "#ced4bf"
+  tint-moss: "#bfc9bb"
+  tint-stone: "#e8e6e1"
+typography:
+  h1:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 3.5rem
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: -0.01em
+  h2:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 2rem
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: -0.01em
+  h3:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 1.3125rem
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: -0.01em
+  lead:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 1.3125rem
+    lineHeight: 1.65
+  body:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 1.0625rem
+    lineHeight: 1.65
+  small:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 0.9375rem
+    lineHeight: 1.65
+  label:
+    fontFamily: IBM Plex Mono
+    fontSize: 0.8125rem
+    letterSpacing: 0.04em
+  micro:
+    fontFamily: IBM Plex Mono
+    fontSize: 0.75rem
+    letterSpacing: 0.04em
+rounded:
+  sm: 6px
+  md: 12px
+  card: 16px
+  pill: 999px
+spacing:
+  s1: 0.25rem
+  s2: 0.5rem
+  s3: 0.75rem
+  s4: 1rem
+  s5: 1.5rem
+  s6: 2rem
+  s7: 3rem
+  s8: 4rem
+  s9: 6rem
+  measure: 1100px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.neutral}"
+    rounded: "{rounded.pill}"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-deep}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.card}"
+---
+
 # Alignment Integration, design record
 
 What `styles.css` and the pages do today. When the code and this file disagree, the code is right and this file is out of date; fix it in the same change.
+
+The block above the title holds the default `:root` values in the DESIGN.md format, so a reader gets exact values before the prose. It is a copy: `styles.css` owns every value. The four heading and lead sizes are the top of each `clamp()`; the Type table below has the full ranges. The leaf radius (`24px 4px 24px 4px`) and the gutter (`clamp(1.25rem, 4vw, 3rem)`) are not single sizes, so they are in the sections below only. Check the block with `npm run lint:design` after any change to this file.
 
 The look: a warm linen sheet, soft charcoal type, deep sage marks. One grid, one type system, one monogram. A page that wants its own ground moves only the ground and the accent through a `data-theme` token block. Soft background scenes move behind the content; the content never depends on them.
 
@@ -11,6 +104,31 @@ Since 2026-11-11 the home page is organized by the visitor and their problem: fo
 Since 2026-11-01 the site is one simple home page and one landing page per service (Brief 109): Reporting alignment at `/reporting/`, Video at `/video/`, Events at `/events/`, Software builds at `/demos/`. The doors are services, not audiences; clients are anyone. Every service page ends at its own contact section. The home page took comp G (his pick, 1 November 2026) on 2026-11-02: a deep sage band, seven cards and a start card, on the existing tokens and components; see The home page below. The service pages keep the earlier look until he picks for them.
 
 ---
+
+## Do's and Don'ts
+
+The never lines from the sections below, in one place. Each line names the section that owns it; when a rule changes, change it there first and here in the same change.
+
+- Don't put text in `--sage` or on it; sage text uses `--sage-deep`, and not on `--panel-deep` or a tint. (Colour)
+- Don't move `--ink` or `--ink-muted` in a theme block; a theme reassigns the ground and the accent only. (Colour)
+- Don't put text on `--line`, `--line-strong` or `--line-soft`. (Colour)
+- Don't add a second ground, a dark mode or gold. (Colour)
+- Do keep text at 4.5:1 or better, and text dimmed with `opacity` on a `--mark` fill at 0.8 or above. (Colour)
+- Don't load Google Fonts; the two families are self-hosted. (Type)
+- Don't use `--mono` for words a visitor reads to act. (Type)
+- Do write sentence case everywhere, headings and buttons included. (Type)
+- Don't add a background scene or entrance motion; motion is for feedback when something changes. (Pages and themes, Motion)
+- Don't ship any of the 15 design tells in the web-design-tells checklist. (Structure rules)
+- Do keep one `h1` per page and no skipped heading levels. (Structure rules)
+- Do keep the site working with no JavaScript. (Structure rules)
+- Do check 375px and 1280px on any change, with no sideways scroll from 360px and tap targets of at least 44px. (Structure rules)
+- Don't add analytics, advertising trackers, a third party script or a cookie. (Structure rules)
+- Don't write new marketing sentences; public sentences are his, and a missing one is a visible `[NET-NEW n]` placeholder. (Content rules)
+- Don't mention AI tools or automation in site text. (Content rules)
+- Don't use em dashes or the words listed under Content rules, comments and metadata included. (Content rules)
+- Don't name a client or an employer; sectors only. (Content rules)
+- Don't publish outcome numbers, user counts, "in use" or "trusted by". (Content rules)
+- Don't state a price or a range other than the ones listed under Content rules. (Content rules)
 
 ## Pages and themes
 
