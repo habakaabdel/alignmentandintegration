@@ -144,6 +144,7 @@ The never lines from the sections below, in one place. Each line names the secti
 | `/privacy/` | none | none |
 | `/about/` | none | none. Since 2026-11-01, five sections for a customer of any service: who we are, the four doors, how we work, the proof, contact. One small scoped `<style>` block for the portrait grid |
 | `/anchor/` | none | none. One small scoped `<style>` block for the never list, which reuses `.builds` rows without headings. Hero, `.steps` and `.builds` only |
+| `/neural-networks/` | none | none. One small scoped `<style>` block for the film frame (`.film`), a 16 by 9 still with a play mark that becomes the YouTube player on click. Hero and two films only |
 | `/community-social-services/`, `/ai-readiness/`, `/ai-readiness/start/` | Retired 2 November 2026 on Abdel's word; 301 to `/reporting/` and the home page in `netlify.toml`. | |
 
 `/organizations/` and `/videos/` answer 301 to `/reporting/` and `/video/` from `netlify.toml`; the sample diagnosis keeps its old path, so the organizations rule is exact rather than a splat.
