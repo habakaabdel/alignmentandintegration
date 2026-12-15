@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isHidden, sendEntry } from "./_middleware.js";
+import { isHidden, sendEntry, onRequest } from "./_middleware.js";
 
 test("source files and folders answer 404, pages do not", () => {
-  for (const path of ["/README.md", "/package.json", "/docs/x.md", "/server/a.mjs", "/functions/mcp.js", "/node_modules/zod/x", "/netlify/functions/mcp.mjs", "/docs"]) {
+  for (const path of ["/%70ackage.json", "//README.md", "/brand/%4EOTES.md", "/%66unctions/mcp.js", "/server%2Freference-check/README.md", "/netlify.toml", "/.gitignore", "/%E0%A4%A", "/README.md", "/package.json", "/docs/x.md", "/server/a.mjs", "/functions/mcp.js", "/node_modules/zod/x", "/netlify/functions/mcp.mjs", "/docs"]) {
     assert.equal(isHidden(path), true, path);
   }
   for (const path of ["/", "/about/", "/reporting/", "/brand/", "/documents/", "/server-room/"]) {
@@ -33,4 +33,19 @@ test("an entry without a usable email address gets no reply-to", async () => {
   const fakeFetch = async (_url, init) => { body = JSON.parse(init.body); return new Response("{}"); };
   await sendEntry(new URLSearchParams("form-name=readiness-check&email=not-an-address"), { FORM_TO: "a@b.c", FORM_FROM: "a@b.c", BREVO_API_KEY: "k" }, fakeFetch);
   assert.equal(body.replyTo, undefined);
+});
+
+const post = (path, body, extra = {}) => new Request(`https://alignmentandintegration.com${path}`, {
+  method: "POST",
+  headers: { "content-type": "application/x-www-form-urlencoded", ...extra },
+  body,
+});
+const env = { BREVO_API_KEY: "k", FORM_TO: "a@b.c", FORM_FROM: "a@b.c" };
+
+test("only the two forms the pages carry are accepted, and big posts are refused", async () => {
+  const next = async () => new Response("page");
+  assert.equal((await onRequest({ request: post("/", "form-name=anything&message=spam"), env, next })).status, 404);
+  assert.equal((await onRequest({ request: post("/", "form-name=contact&referral-source=bot"), env, next })).status, 200);
+  const big = "form-name=contact&message=" + "x".repeat(17 * 1024);
+  assert.equal((await onRequest({ request: post("/", big), env, next })).status, 413);
 });

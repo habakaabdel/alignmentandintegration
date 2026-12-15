@@ -85,9 +85,9 @@ async function handle(req) {
       { status: 500 }
     );
   }
-};
+}
 
-// Cloudflare Pages serves this file at /mcp. The 30-requests-a-minute limit
-// that Netlify applied here is a rate-limiting rule in the Cloudflare
-// dashboard instead.
+// Cloudflare Pages serves this file at /mcp. Netlify limited it to 30
+// requests a minute per visitor in code; on Cloudflare that limit is a
+// rate-limiting rule set in the dashboard before the switch.
 export const onRequest = (context) => handle(context.request);

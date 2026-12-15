@@ -6,19 +6,31 @@ const OLD_HOSTS = new Set(["align-n-integrate.com", "www.align-n-integrate.com"]
 
 const HIDDEN_FILES = new Set([
   "/README.md", "/design.md", "/HANDOFF.md", "/brand/NOTES.md",
-  "/package.json", "/package-lock.json",
+  "/package.json", "/package-lock.json", "/netlify.toml", "/.gitignore",
 ]);
 const HIDDEN_DIRS = ["/docs/", "/server/", "/netlify/", "/node_modules/", "/functions/"];
 
-export function isHidden(path) {
+// The path as the file store will read it: decoded, with doubled slashes merged.
+export function plainPath(raw) {
+  let path;
+  try { path = decodeURIComponent(raw); } catch { return null; }
+  return path.replace(/\/{2,}/g, "/");
+}
+
+export function isHidden(raw) {
+  const path = plainPath(raw);
+  if (path === null) return true;
   return HIDDEN_FILES.has(path) || HIDDEN_DIRS.some((dir) => path.startsWith(dir) || path === dir.slice(0, -1));
 }
 
+// The two forms the pages carry; anything else is refused.
+export const FORMS = new Set(["contact", "readiness-check"]);
 const HONEYPOT = "referral-source";
+export const MAX_BODY = 16 * 1024;
 
 // One email per form entry, sent through Brevo's transactional API.
 export async function sendEntry(fields, env, fetchImpl = fetch) {
-  const formName = fields.get("form-name") || "form";
+  const formName = fields.get("form-name");
   const lines = [];
   for (const [key, value] of fields) {
     if (key === "form-name" || key === HONEYPOT) continue;
@@ -39,6 +51,9 @@ export async function sendEntry(fields, env, fetchImpl = fetch) {
   });
 }
 
+// What a browser without script sees after a native post.
+const SENT_PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sent</title><p>Thank you. Your message was sent.</p><p><a href="/">Back to the site</a></p></html>`;
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
@@ -54,8 +69,11 @@ export async function onRequest(context) {
 
   const type = request.headers.get("content-type") || "";
   if (request.method === "POST" && type.includes("application/x-www-form-urlencoded") && url.pathname !== "/mcp") {
-    const fields = new URLSearchParams(await request.text());
-    if (!fields.get("form-name")) return new Response("Not found", { status: 404 });
+    if (Number(request.headers.get("content-length") || 0) > MAX_BODY) return new Response("Too large", { status: 413 });
+    const text = await request.text();
+    if (text.length > MAX_BODY) return new Response("Too large", { status: 413 });
+    const fields = new URLSearchParams(text);
+    if (!FORMS.has(fields.get("form-name"))) return new Response("Not found", { status: 404 });
     if (fields.get(HONEYPOT)) return new Response("OK"); // a filled trap field is a robot: accept, send nothing
     if (!env.BREVO_API_KEY || !env.FORM_TO || !env.FORM_FROM) {
       console.error("form: BREVO_API_KEY, FORM_TO or FORM_FROM not set");
@@ -66,9 +84,8 @@ export async function onRequest(context) {
       console.error("form: Brevo answered", sent.status);
       return new Response("Could not send", { status: 502 });
     }
-    // A browser without script posts the form natively: send it back to the page.
     const accept = request.headers.get("accept") || "";
-    if (accept.includes("text/html")) return Response.redirect(new URL(url.pathname + "?sent=1", url), 303);
+    if (accept.includes("text/html")) return new Response(SENT_PAGE, { headers: { "content-type": "text/html; charset=utf-8" } });
     return new Response("OK");
   }
 
