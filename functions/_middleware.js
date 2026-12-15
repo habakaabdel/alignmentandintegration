@@ -2,7 +2,8 @@
 // the _redirects file cannot: the old domain's redirect, the source files that
 // must answer 404 (the publish root is the repo root), and the form posts.
 
-const OLD_HOSTS = new Set(["align-n-integrate.com", "www.align-n-integrate.com"]);
+// The old domain and the www name both send visitors to the bare domain.
+const OLD_HOSTS = new Set(["align-n-integrate.com", "www.align-n-integrate.com", "www.alignmentandintegration.com"]);
 
 const HIDDEN_FILES = new Set([
   "/README.md", "/design.md", "/HANDOFF.md", "/brand/NOTES.md",

@@ -42,6 +42,16 @@ const post = (path, body, extra = {}) => new Request(`https://alignmentandintegr
 });
 const env = { BREVO_API_KEY: "k", FORM_TO: "a@b.c", FORM_FROM: "a@b.c" };
 
+test("www and the old domain redirect to the bare domain, keeping path and query", async () => {
+  const next = async () => new Response("page");
+  for (const host of ["www.alignmentandintegration.com", "align-n-integrate.com", "www.align-n-integrate.com"]) {
+    const res = await onRequest({ request: new Request(`https://${host}/about/?x=1`), env, next });
+    assert.equal(res.status, 301, host);
+    assert.equal(res.headers.get("location"), "https://alignmentandintegration.com/about/?x=1", host);
+  }
+  assert.equal(await (await onRequest({ request: new Request("https://alignmentandintegration.com/about/"), env, next })).text(), "page");
+});
+
 test("only the two forms the pages carry are accepted, and big posts are refused", async () => {
   const next = async () => new Response("page");
   assert.equal((await onRequest({ request: post("/", "form-name=anything&message=spam"), env, next })).status, 404);
