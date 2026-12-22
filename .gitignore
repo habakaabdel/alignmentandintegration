@@ -15,3 +15,4 @@ Desktop.ini
 
 # Dependencies for the /mcp function
 node_modules/
+.dev.vars

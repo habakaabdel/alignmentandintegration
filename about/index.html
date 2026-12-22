@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | Alignment Integration</title>
-<meta name="description" content="One team for everything: we align it, integrate it, and deliver consultant-quality work at half the price. Reporting alignment, video, events, software builds. The initial consultation is free.">
+<meta name="description" content="One team for everything: we align it and integrate it. Reporting alignment, video, events, software builds. The initial consultation is free.">
 <link rel="canonical" href="https://alignmentandintegration.com/about/">
 <meta name="theme-color" content="#f7f6f2">
 <meta name="color-scheme" content="light">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Alignment Integration">
 <meta property="og:locale" content="en_CA">
 <meta property="og:title" content="About | Alignment Integration">
-<meta property="og:description" content="One team for everything: we align it, integrate it, and deliver consultant-quality work at half the price.">
+<meta property="og:description" content="One team for everything: we align it and integrate it.">
 <meta property="og:url" content="https://alignmentandintegration.com/about/">
 <meta property="og:image" content="https://alignmentandintegration.com/media/brand/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Alignment Integration. Align what matters. Integrate how you move forward.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About | Alignment Integration">
-<meta name="twitter:description" content="One team for everything: we align it, integrate it, and deliver consultant-quality work at half the price.">
+<meta name="twitter:description" content="One team for everything: we align it and integrate it.">
 <meta name="twitter:image" content="https://alignmentandintegration.com/media/brand/og-card.png">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -33,6 +33,9 @@
   /* The one layout this page adds: the portrait beside the "who does the work" list. */
   .who { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s5); align-items: start; max-width: 64ch; }
   .who-photo { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  .people { display: grid; gap: var(--s6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin-top: var(--s4); }
+  .people .offer-who { margin-top: 0; }
+  #who-we-are .people + .beats { margin-top: var(--s6); }
 </style>
 </head>
 <body>
@@ -55,30 +58,14 @@
       <span class="brand-name">Alignment Integration</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <!-- Services opens the four service pages. On a phone the whole thing is
-           a disclosure; from 56rem up the panel is held open and reads as a
-           single row. No script involved. -->
       <details class="nav-disclosure">
         <summary class="nav-toggle">
           <span>menu</span>
           <span class="nav-toggle-mark" aria-hidden="true"></span>
         </summary>
         <ul class="nav-list">
-          <li class="nav-group">
-            <details class="nav-sub-disclosure">
-              <summary class="nav-sub-toggle">
-                <span>Services</span>
-                <span class="nav-sub-mark" aria-hidden="true"></span>
-              </summary>
-              <ul class="nav-sub">
-            <li><a href="/reporting/">Reporting alignment<span class="nav-sub-note">on any platform</span></a></li>
-            <li><a href="/video/">Video<span class="nav-sub-note">one-off or a monthly package</span></a></li>
-            <li><a href="/events/">Events<span class="nav-sub-note">quoted one at a time</span></a></li>
-            <li><a href="/demos/">Software builds<span class="nav-sub-note">five demos to open</span></a></li>
-              </ul>
-            </details>
-          </li>
-          <li><a href="/#work">Work</a></li>
+          <li><a href="/reporting/">Organizations</a></li>
+          <li><a href="/#small-business">Small business</a></li>
           <li><a href="/about/" aria-current="page">About</a></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
@@ -91,15 +78,15 @@
 
   <span id="top"></span>
 
-  <!-- The about page for a customer of any service. Five sections: who we are,
-       one team and four services, how we work, why trust the quality, contact.
+  <!-- The about page for a visitor from any door. Six sections: who we are,
+       the four doors, how we work, partners, why trust the quality, contact.
        Every sentence is one that was already on the site or one of his lines. -->
   <section class="section section-segment-hero" aria-labelledby="h-seg">
     <div class="wrap">
       <p class="crumb"><a href="/">Alignment Integration</a> / about</p>
-      <p class="eyebrow">Abdel Habaka, Ontario and Manitoba</p>
+      <p class="eyebrow">Abdel Habaka and Khalid Farag, Ontario and Manitoba</p>
       <h1 class="segment-lede" id="h-seg">One team for everything.</h1>
-      <p class="segment-claim" data-reveal style="--rv: 1">I'm able to translate and integrate. That's my real skill: I'm able to think in all different levels and talk in all different ways.</p>
+      <p class="segment-claim" data-reveal style="--rv: 1">We're able to translate and integrate. That's our real skill: we're able to think in all different levels and talk in all different ways.</p>
       <div class="actions" data-reveal style="--rv: 2">
         <a class="btn btn-primary" href="#contact">
           Contact us
@@ -107,7 +94,7 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
           </span>
         </a>
-        <a class="btn btn-quiet" href="#services">The services</a>
+        <a class="btn btn-quiet" href="#fit">Find your fit</a>
       </div>
     </div>
   </section>
@@ -115,20 +102,48 @@
   <section class="section" id="who-we-are" aria-labelledby="h-who">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="index">01</p>
         <div>
           <h2 id="h-who">Who we are</h2>
-          <p class="section-intro">Alignment Integration Solutions Inc. is a solutions company. Clients hire one person; the company coordinates everything, including outside vendors where needed.</p>
+          <p class="section-intro">Alignment Integration Solutions Inc. is a solutions company. The company coordinates everything, including outside vendors where needed.</p>
         </div>
       </div>
+      <p class="h-quiet group-head" data-reveal>Who does the work</p>
+      <div class="people">
+        <div class="offer-who who" data-reveal>
+          <img class="who-photo" src="/about/media/abdel-portrait-800.jpg" srcset="/about/media/abdel-portrait-800.jpg 800w, /about/media/abdel-portrait-1086.jpg 1086w" sizes="7rem" width="800" height="1000" loading="lazy" alt="Abdel Habaka">
+          <div>
+            <p><strong>Abdel Habaka</strong></p>
+            <ul>
+              <li>Project Manager, mental health and addictions programs, Treaty 3.</li>
+              <li>Master of Counselling candidate, thesis route, Athabasca University.</li>
+              <li>College instructor, 7 Generations Education Institute, 2021 to 2026.</li>
+              <li>English, Arabic.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="offer-who who" data-reveal>
+          <img class="who-photo" src="/about/media/khalid-portrait-576.jpg" width="576" height="720" loading="lazy" alt="Khalid Farag">
+          <div>
+            <p><strong>Khalid Farag</strong></p>
+            <ul>
+              <li>Technical Director, Alignment Integration.</li>
+              <li>B.Eng. Software Engineering, McMaster University.</li>
+              <li>Software Engineer Co-op, AudienceView, 2024 to 2025.</li>
+              <li>AWS Certified Solutions Architect, Associate.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <div class="beats" data-reveal style="--rv: 1">
         <div class="beat">
           <h3>The method</h3>
-          <p>I show up, I sit with people, I interview people, I do research, and I put it all together to give you whatever you hired me to work on.</p>
+          <p>We show up, we sit with people, we interview people, we do research, and we put it all together to give you whatever you hired us to work on.</p>
         </div>
         <div class="beat">
           <h3>Complexity to simplicity</h3>
-          <p>I bring complexity to simplicity and chaos to order, and I can provide different perspectives. I stop the disconnection and bring in alignment and integration across anything.</p>
+          <p>We bring complexity to simplicity and chaos to order, and we can provide different perspectives. We stop the disconnection and bring in alignment and integration across anything.</p>
         </div>
         <div class="beat">
           <h3>Alignment and integration</h3>
@@ -138,48 +153,29 @@
     </div>
   </section>
 
-  <section class="section" id="services" aria-labelledby="h-services">
+  <section class="section" id="fit" aria-labelledby="h-fit">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="index">02</p>
         <div>
-          <h2 id="h-services">One team, four services</h2>
-          <p class="section-intro">One team for everything: we align it, integrate it, and deliver consultant-quality work at half the price. Clients are anyone, sorted by service.</p>
+          <h2 id="h-fit">Find your fit</h2>
+          <p class="section-intro">One team for everything: we align it and integrate it.</p>
         </div>
       </div>
 
-      <!-- The same four doors as the home page, word for word. -->
+      <!-- The two doors of the home page. -->
       <ul class="segments doors" data-reveal style="--rv: 1">
         <li class="segment">
           <a href="/reporting/">
-            <p class="segment-market">on any platform</p>
-            <h3 class="segment-name">Reporting alignment</h3>
-            <p class="segment-body">Reporting that comes out of the work instead of being done after it.</p>
+            <h3 class="segment-name">I run an agency and reporting runs us</h3>
+            <p class="segment-body">Two weeks, $3,500 CAD flat. We map how the work runs, then you get a process map, an initial plan and three measures: time, data accuracy, cost.</p>
             <p class="segment-go">Open the page</p>
           </a>
         </li>
         <li class="segment">
-          <a href="/video/">
-            <p class="segment-market">one-off or a monthly package</p>
-            <h3 class="segment-name">Video</h3>
-            <p class="segment-body">Low-cost, high-quality video: Airbnb walkthroughs, restaurants, one-off videos or a monthly package.</p>
-            <p class="segment-go">Open the page</p>
-          </a>
-        </li>
-        <li class="segment">
-          <a href="/events/">
-            <p class="segment-market">quoted one at a time</p>
-            <h3 class="segment-name">Events</h3>
-            <p class="segment-body">MC an event or run the night, coordinate the event, set up activities, data collection, the software so it runs smoothly, and screen animations as people walk in.</p>
-            <p class="segment-go">Open the page</p>
-          </a>
-        </li>
-        <li class="segment">
-          <a href="/demos/">
-            <p class="segment-market">five demos to open</p>
-            <h3 class="segment-name">Software builds</h3>
-            <p class="segment-body">Five things you can open right now, in your browser, all on sample data.</p>
-            <p class="segment-go">Open the page</p>
+          <a href="/#small-business">
+            <h3 class="segment-name">I run a small business and my tools do not talk</h3>
+            <p class="segment-body">We connect the tools you already have, plus a website if you have none.</p>
+            <p class="segment-go">Open on the home page</p>
           </a>
         </li>
       </ul>
@@ -203,54 +199,69 @@
         <li class="step">
           <span class="step-n" aria-hidden="true"></span>
           <div>
-            <h3>A 50 percent deposit to start</h3>
-            <p>Building with you and not for you. I am great at co-constructing meaning, letting you be the expert.</p>
+            <h3>Building with you, not for you</h3>
+            <p>We are great at co-constructing meaning, letting you be the expert.</p>
           </div>
         </li>
         <li class="step">
           <span class="step-n" aria-hidden="true"></span>
           <div>
             <h3>The work</h3>
-            <p>I do a lot of effective work through my walking and conversation. I am a good speaker. I ask what each party needs to move forward. Through open discussion where the emotional energy is managed, we get to a solution that gives all parties their demands.</p>
+            <p>We do a lot of effective work through our walking and conversation. We are good speakers. We ask what each party needs to move forward. Through open discussion where the emotional energy is managed, we get to a solution that gives all parties their demands.</p>
           </div>
         </li>
         <li class="step">
           <span class="step-n" aria-hidden="true"></span>
           <div>
             <h3>Finishing the job</h3>
-            <p>My intention is making the job complete while also ensuring it's done in a good way for all stakeholders involved. Through meaning, alignment, and integration, all parties involved can win together.</p>
+            <p>Our intention is making the job complete while also ensuring it's done in a good way for all stakeholders involved. Through meaning, alignment, and integration, all parties involved can win together.</p>
           </div>
         </li>
       </ol>
     </div>
   </section>
 
+  <!-- Partners: what it is, how we work, one contact path. The footer links
+       here from every page. No separate page at this size. -->
+  <section class="section" id="partners" aria-labelledby="h-partners">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2 id="h-partners">Work with us as a partner</h2>
+        </div>
+      </div>
+      <div class="beats" data-reveal style="--rv: 1">
+        <div class="beat">
+          <h3>What it is</h3>
+          <p>You have a tool that helps agencies or small businesses. We bring it to the people we work with, set it up to fit how they work and what they value, and teach their team to use it.</p>
+        </div>
+        <div class="beat">
+          <h3>How we work</h3>
+          <p>We start with a short talk to check the fit. If it fits, we set it up with a real client, train their people, and stay involved while they start using it. If it does not fit, we say so early.</p>
+        </div>
+        <div class="beat">
+          <h3>Want to explore it?</h3>
+          <p>Book a call or write to us and say partner in your message.</p>
+          <div class="actions">
+            <a class="btn btn-quiet" href="https://cal.com/align-integrate-l8uyvp/30min" rel="noopener">Book the call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="proof" aria-labelledby="h-proof">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="index">04</p>
         <div>
           <h2 id="h-proof">Why trust the quality</h2>
-          <p class="section-intro">The honest state of it, today.</p>
         </div>
       </div>
 
       <ul class="status" data-reveal style="--rv: 1">
         <li class="status-row is-built">
-          <p class="status-name"><a href="/video/#wolfe-retreat">The Wolfe Retreat video</a></p>
-          <p class="status-state">shot from an iPhone</p>
-        </li>
-        <li class="status-row is-built">
-          <p class="status-name"><a href="/organizations/sample-diagnosis/">Sample diagnosis, on fictional data</a></p>
-          <p class="status-state">demonstration on fictional data</p>
-        </li>
-        <li class="status-row is-built">
-          <p class="status-name"><a href="/demos/">The demonstrations</a></p>
-          <p class="status-state">five to open</p>
-        </li>
-        <li class="status-row">
-          <p class="status-name"><a href="/video/#case-study">Kenora Men's Basketball League highlight videos</a></p>
-          <p class="status-state">case study, files to come</p>
+          <p class="status-name"><a href="/organizations/sample-diagnosis/">A sample of what you receive</a></p>
+          <p class="status-state">a made-up agency, the real method</p>
         </li>
       </ul>
 
@@ -261,18 +272,6 @@
         <p>Website update, September 2026. <a href="/demos/#customer">The barbershop quote, on the software builds page</a></p>
       </div>
 
-      <div class="offer-who who" data-reveal>
-        <img class="who-photo" src="/about/media/abdel-portrait-800.jpg" srcset="/about/media/abdel-portrait-800.jpg 800w, /about/media/abdel-portrait-1086.jpg 1086w" sizes="7rem" width="800" height="1000" loading="lazy" alt="Abdel Habaka">
-        <div>
-          <p class="h-quiet">Who does the work</p>
-          <ul>
-            <li>Project Manager, mental health and addictions programs, Treaty 3.</li>
-            <li>Master of Counselling candidate, thesis route, Athabasca University.</li>
-            <li>College instructor, 7 Generations Education Institute, 2021 to 2026.</li>
-            <li>English, Arabic.</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -332,7 +331,7 @@
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
               </span>
             </button>
-            <p class="form-error" data-form-error hidden>That did not send. Try once more.</p>
+            <p class="form-error" data-form-error role="alert" hidden>That did not send. Try once more, or write to <a href="mailto:director@alignmentandintegration.com">director@alignmentandintegration.com</a>.</p>
             <a class="field-help" href="/privacy/">Privacy</a>
           </div>
         </form>
@@ -355,30 +354,27 @@
 <footer class="footer">
   <div class="wrap footer-map">
     <div>
-      <p class="h-quiet">Services</p>
+      <p class="h-quiet">Organizations and agencies</p>
       <ul class="footer-list">
         <li><a href="/reporting/">Reporting alignment</a></li>
-        <li><a href="/video/">Video</a></li>
+        <li><a href="/reporting/readiness-check/">The readiness check</a></li>
+        <li><a href="/organizations/sample-diagnosis/">A sample of what you receive</a></li>
         <li><a href="/events/">Events</a></li>
-        <li><a href="/demos/">Software builds</a></li>
       </ul>
     </div>
     <div>
-      <p class="h-quiet">Work</p>
+      <p class="h-quiet">Small businesses</p>
       <ul class="footer-list">
-        <li><a href="/video/#wolfe-retreat">The Wolfe Retreat video</a></li>
-        <li><a href="/organizations/sample-diagnosis/">Sample diagnosis, on fictional data</a></li>
-        <li><a href="/demos/bpss-ses/">Diagnostic and intervention map</a></li>
-        <li><a href="/demos/community-hub-portal/">Community hub portal</a></li>
-        <li><a href="/demos/emr-portal/">Staff portal over a clinical record</a></li>
-        <li><a href="/demos/cswb-portal/">Community safety and well-being portal</a></li>
-        <li><a href="/demos/restaurant-ops/">Restaurant operations</a></li>
+        <li><a href="/#small-business">The three packages</a></li>
+        <li><a href="https://cal.com/align-integrate-l8uyvp/30min" rel="noopener">Book the free call</a></li>
       </ul>
     </div>
     <div>
       <p class="h-quiet">Alignment Integration</p>
       <ul class="footer-list">
         <li><a href="/about/">About</a></li>
+        <li><a href="/about/#partners">Partners</a></li>
+        <li><a href="/anchor/">Anchor</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="https://cal.com/align-integrate-l8uyvp/30min" rel="noopener">Book a call</a></li>
         <li><a href="/privacy/">Privacy</a></li>

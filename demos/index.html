@@ -37,14 +37,13 @@
 
 /* The card is the anchor for its own corner ticks. The second selector is
    here because the shared reveal rule is more specific than a bare class and
-   would otherwise replace this transition list with its own, leaving the
-   hover lift to snap. Both sets of properties are named so the entrance and
-   the hover keep working together. */
+   would otherwise replace this transition list with its own. Both sets of
+   properties are named so the entrance and the hover border keep working
+   together. The card does not move on hover. */
 .proof,
 html.reveal-ready .proof[data-reveal] {
   position: relative;
   transition:
-    translate var(--base) var(--ease),
     border-color var(--base) var(--ease),
     opacity 0.7s var(--ease),
     transform 0.7s var(--ease);
@@ -52,7 +51,6 @@ html.reveal-ready .proof[data-reveal] {
 
 .proof:hover,
 .proof:focus-within {
-  translate: 0 -2px;
   border-color: var(--line-strong);
   border-left-color: var(--mark-deep);
 }
@@ -68,11 +66,8 @@ html.reveal-ready .proof[data-reveal] {
   height: 14px;
   border: 0 solid var(--mark);
   opacity: 0;
-  scale: 0.35;
   pointer-events: none;
-  transition:
-    opacity var(--base) var(--ease),
-    scale var(--base) var(--ease);
+  transition: opacity var(--base) var(--ease);
 }
 
 .proof::before {
@@ -80,7 +75,6 @@ html.reveal-ready .proof[data-reveal] {
   right: 7px;
   border-top-width: 1px;
   border-right-width: 1px;
-  transform-origin: top right;
 }
 
 .proof::after {
@@ -88,7 +82,6 @@ html.reveal-ready .proof[data-reveal] {
   left: 7px;
   border-bottom-width: 1px;
   border-left-width: 1px;
-  transform-origin: bottom left;
 }
 
 .proof:hover::before,
@@ -96,17 +89,7 @@ html.reveal-ready .proof[data-reveal] {
 .proof:focus-within::before,
 .proof:focus-within::after {
   opacity: 1;
-  scale: 1;
 }
-
-/* The site's one-pixel button lift, kept for the card's primary action. */
-.proof .btn-primary {
-  transition:
-    translate var(--fast) var(--ease),
-    background var(--fast) var(--ease),
-    box-shadow var(--fast) var(--ease);
-}
-.proof .btn-primary:hover { translate: 0 -1px; }
 
 /* The segment list at the foot draws its underline rather than switching it
    on, which keeps the row quiet while the pointer crosses it. */
@@ -130,7 +113,6 @@ html.reveal-ready .proof[data-reveal] {
   html.reveal-ready .proof[data-reveal],
   .proof::before,
   .proof::after,
-  .proof .btn-primary,
   .also-list a { transition: none; }
   .proof:hover,
   .proof:focus-within { translate: none; }
@@ -141,7 +123,6 @@ html.reveal-ready .proof[data-reveal] {
 </head>
 <body>
 
-<canvas id="page-scene" aria-hidden="true"></canvas>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -161,30 +142,14 @@ html.reveal-ready .proof[data-reveal] {
       <span class="brand-name">Alignment Integration</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <!-- Services opens the four service pages. On a phone the whole thing is
-           a disclosure; from 56rem up the panel is held open and reads as a
-           single row. No script involved. -->
       <details class="nav-disclosure">
         <summary class="nav-toggle">
           <span>menu</span>
           <span class="nav-toggle-mark" aria-hidden="true"></span>
         </summary>
         <ul class="nav-list">
-          <li class="nav-group">
-            <details class="nav-sub-disclosure">
-              <summary class="nav-sub-toggle">
-                <span>Services</span>
-                <span class="nav-sub-mark" aria-hidden="true"></span>
-              </summary>
-              <ul class="nav-sub">
-            <li><a href="/reporting/">Reporting alignment<span class="nav-sub-note">on any platform</span></a></li>
-            <li><a href="/video/">Video<span class="nav-sub-note">one-off or a monthly package</span></a></li>
-            <li><a href="/events/">Events<span class="nav-sub-note">quoted one at a time</span></a></li>
-            <li><a href="/demos/" aria-current="page">Software builds<span class="nav-sub-note">five demos to open</span></a></li>
-              </ul>
-            </details>
-          </li>
-          <li><a href="/#work">Work</a></li>
+          <li><a href="/reporting/">Organizations</a></li>
+          <li><a href="/#small-business">Small business</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
@@ -203,14 +168,13 @@ html.reveal-ready .proof[data-reveal] {
       <p class="crumb"><a href="/">Alignment Integration</a> / software builds</p>
       <p class="eyebrow">software builds, running, not described</p>
       <h1 class="segment-lede" id="h-seg">Five things you can open right now.</h1>
-      <p class="segment-claim">Every demonstration in one place. Each one opens in your browser, with nothing to install and nothing to buy. What you see is the shape of the build, not a picture of it.</p>
+      <p class="segment-claim">Every demonstration in one place. Each one opens in your browser, with nothing to install. What you see is the shape of the build, not a picture of it.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="h-demos">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="index">01</p>
         <div>
           <h2 id="h-demos">The demonstrations</h2>
           <p class="section-intro">Five show a method working.</p>
@@ -275,13 +239,134 @@ html.reveal-ready .proof[data-reveal] {
         <p>Website update, September 2026. Mobile speed score 55 before, 85 after. Source: Google Lighthouse, mobile, median of five runs.</p>
       </div>
 
-      <p class="bounds" data-reveal>What we are not claiming: these are demonstrations, not finished products. The demos run on sample and fictional data, and none of them is sold on this page.</p>
+    </div>
+  </section>
+
+  <section class="section" id="what-we-build" aria-labelledby="h-build">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2 id="h-build">What we build</h2>
+          <p class="section-intro">A process on paper, a spreadsheet and an inbox become one tool in your browser.</p>
+        </div>
+      </div>
+
+      <p class="eyebrow" data-reveal>For example</p>
+      <ol class="builds">
+        <li class="build" data-reveal style="--rv: 1">
+          <div>
+            <h3>A process on paper</h3>
+            <p>A sign-out sheet, a clipboard checklist, a photocopied form. We turn it into a tool staff open on a phone or at a desk.</p>
+          </div>
+        </li>
+        <li class="build" data-reveal style="--rv: 2">
+          <div>
+            <h3>The spreadsheet holding it together</h3>
+            <p>One spreadsheet runs the program and one person knows how. We build the tool around how that sheet is used, so nothing is lost in the move.</p>
+          </div>
+        </li>
+        <li class="build" data-reveal style="--rv: 3">
+          <div>
+            <h3>A business that runs in person</h3>
+            <p>A barbershop, a restaurant, a gym. A site that takes bookings or a board that shows the day, built around the systems you already use.</p>
+          </div>
+        </li>
+        <li class="build" data-reveal style="--rv: 4">
+          <div>
+            <h3>A portal for staff or partners</h3>
+            <p>The day's work in one place. We build within your systems or on top of them, so nobody has to change systems.</p>
+          </div>
+        </li>
+        <li class="build" data-reveal style="--rv: 5">
+          <div>
+            <h3>A place where two sides find each other</h3>
+            <p>Services and the people looking for them, volunteers and open shifts, local sellers and buyers. One directory that both sides keep current.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="h-how">
+    <div class="wrap process-grid">
+      <div class="process-aside" data-reveal>
+        <h2 id="h-how">How a build runs</h2>
+        <p>Every build runs the same way. You see the plan before a line is written, and someone stays after it ships.</p>
+      </div>
+      <ol class="steps" data-reveal style="--rv: 1">
+        <li class="step">
+          <span class="step-n" aria-hidden="true"></span>
+          <div>
+            <h3>Research and consultation</h3>
+            <p>It starts with a conversation about how the work actually runs. Where it stalls, and which spreadsheet is quietly holding it together.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true"></span>
+          <div>
+            <h3>Development and planning</h3>
+            <p>Then the shape of the work on paper: what gets built, what stays, in what order. You see the plan before a line is written.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true"></span>
+          <div>
+            <h3>Building</h3>
+            <p>Software shaped like that, built on top of what you already have. Nothing gets ripped out to make room.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true"></span>
+          <div>
+            <h3>Training and keeping it working</h3>
+            <p>We set it up, and we train your staff so it actually sticks. When funders change their reporting or staff turn over, someone who knows how it was built is still there.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="parts-of-systems" aria-labelledby="h-parts">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2 id="h-parts">Parts of systems</h2>
+          <p class="section-intro">Referral form, case record and calendar become one flow, nothing typed twice. You do not need a new system. We build the missing piece and connect it to the ones you have.</p>
+        </div>
+      </div>
+
+      <p class="eyebrow" data-reveal>For example</p>
+      <ol class="builds">
+        <li class="build" data-reveal style="--rv: 1">
+          <div>
+            <h3>A referral that arrives by email</h3>
+            <p>Referrals come in as attachments and get retyped by hand. We build the form so each one lands complete, in the right place, once.</p>
+          </div>
+        </li>
+        <li class="build" data-reveal style="--rv: 2">
+          <div>
+            <h3>A calendar that does not know the case</h3>
+            <p>The appointment is booked in one place and noted in another. We connect them, so booking the visit updates the file.</p>
+          </div>
+        </li>
+        <li class="build" data-reveal style="--rv: 3">
+          <div>
+            <h3>A form that feeds the report</h3>
+            <p>The fields staff already fill in carry into the monthly report, so nobody copies numbers at month end. <a href="/reporting/">Reporting alignment</a> is built on this.</p>
+          </div>
+        </li>
+        <li class="build" data-reveal style="--rv: 4">
+          <div>
+            <h3>A platform you pay for and half use</h3>
+            <p>You license a platform and use a fraction of it. We configure the parts that fit your work, then train the people who use them.</p>
+          </div>
+        </li>
+      </ol>
 
       <div class="also" data-reveal>
         <p class="h-quiet">Other services</p>
         <ul class="also-list">
           <li><a href="/reporting/">Reporting alignment</a></li>
-          <li><a href="/video/">Video</a></li>
           <li><a href="/events/">Events</a></li>
         </ul>
       </div>
@@ -344,7 +429,7 @@ html.reveal-ready .proof[data-reveal] {
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
               </span>
             </button>
-            <p class="form-error" data-form-error hidden>That did not send. Try once more.</p>
+            <p class="form-error" data-form-error role="alert" hidden>That did not send. Try once more, or write to <a href="mailto:director@alignmentandintegration.com">director@alignmentandintegration.com</a>.</p>
             <a class="field-help" href="/privacy/">Privacy</a>
           </div>
         </form>
@@ -367,30 +452,27 @@ html.reveal-ready .proof[data-reveal] {
 <footer class="footer">
   <div class="wrap footer-map">
     <div>
-      <p class="h-quiet">Services</p>
+      <p class="h-quiet">Organizations and agencies</p>
       <ul class="footer-list">
         <li><a href="/reporting/">Reporting alignment</a></li>
-        <li><a href="/video/">Video</a></li>
+        <li><a href="/reporting/readiness-check/">The readiness check</a></li>
+        <li><a href="/organizations/sample-diagnosis/">A sample of what you receive</a></li>
         <li><a href="/events/">Events</a></li>
-        <li><a href="/demos/">Software builds</a></li>
       </ul>
     </div>
     <div>
-      <p class="h-quiet">Work</p>
+      <p class="h-quiet">Small businesses</p>
       <ul class="footer-list">
-        <li><a href="/video/#wolfe-retreat">The Wolfe Retreat video</a></li>
-        <li><a href="/organizations/sample-diagnosis/">Sample diagnosis, on fictional data</a></li>
-        <li><a href="/demos/bpss-ses/">Diagnostic and intervention map</a></li>
-        <li><a href="/demos/community-hub-portal/">Community hub portal</a></li>
-        <li><a href="/demos/emr-portal/">Staff portal over a clinical record</a></li>
-        <li><a href="/demos/cswb-portal/">Community safety and well-being portal</a></li>
-        <li><a href="/demos/restaurant-ops/">Restaurant operations</a></li>
+        <li><a href="/#small-business">The three packages</a></li>
+        <li><a href="https://cal.com/align-integrate-l8uyvp/30min" rel="noopener">Book the free call</a></li>
       </ul>
     </div>
     <div>
       <p class="h-quiet">Alignment Integration</p>
       <ul class="footer-list">
         <li><a href="/about/">About</a></li>
+        <li><a href="/about/#partners">Partners</a></li>
+        <li><a href="/anchor/">Anchor</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="https://cal.com/align-integrate-l8uyvp/30min" rel="noopener">Book a call</a></li>
         <li><a href="/privacy/">Privacy</a></li>
@@ -418,6 +500,5 @@ html.reveal-ready .proof[data-reveal] {
 </footer>
 
 <script src="/main.js" defer></script>
-<script type="module" src="./scene.js" defer></script>
 </body>
 </html>

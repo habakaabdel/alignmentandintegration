@@ -2,10 +2,11 @@
   "name": "alignmentandintegration",
   "private": true,
   "type": "module",
-  "description": "Static site plus the Reference Check MCP server (one Netlify Function).",
+  "description": "Static site plus the Reference Check MCP server (a Netlify Function, and a Cloudflare Pages Function in functions/).",
   "scripts": {
-    "test": "node --test server/reference-check/tests/*.test.mjs",
-    "eval": "node server/reference-check/tests/eval.mjs"
+    "test": "node --test server/reference-check/tests/*.test.mjs functions/*.test.mjs",
+    "eval": "node server/reference-check/tests/eval.mjs",
+    "lint:design": "npx -y @google/design.md@0.4.0 lint design.md"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.31.0",
