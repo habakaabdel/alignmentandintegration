@@ -8,7 +8,7 @@ const siteFile = (path) => readFileSync(new URL(`../../../${path}`, import.meta.
 function formHarness(fetchImpl) {
   const source = siteFile("main.js");
   const error = { hidden: true };
-  const button = { disabled: false, innerHTML: "Original button" };
+  const button = { disabled: false, innerHTML: "Original button", setAttribute() {}, removeAttribute() {} };
   const confirmation = { hidden: true };
   let submit;
   let timeout;

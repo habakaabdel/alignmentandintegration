@@ -18,7 +18,7 @@ const RETRIES = 2;
 export class LookupError extends Error {}
 
 // These safeguards cover one warm instance only. A shared limiter is still
-// required to enforce the email-wide Crossref budget across Netlify instances.
+// required to enforce the email-wide Crossref budget across instances.
 let nextSlot = 0;
 let inFlight = 0;
 let cooldownUntil = 0;
@@ -55,7 +55,7 @@ async function get(url, fetchImpl, signal) {
         target.searchParams.set("mailto", CONTACT);
         res = await (fetchImpl || fetch)(target.href, {
           headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
-          redirect: "error",
+          redirect: "manual", // Cloudflare refuses "error"; a redirect fails the res.ok check below
           signal: attemptSignal,
         });
         if (res.status === 404) return null;

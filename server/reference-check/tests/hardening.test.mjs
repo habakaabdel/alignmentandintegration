@@ -1,9 +1,11 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
-import handler from "../../../netlify/functions/mcp.mjs";
+import { onRequest } from "../../../functions/mcp.js";
 import { readJsonBody, BodyTooLargeError } from "../src/body.mjs";
 import { search, resolveDoi, LookupError } from "../src/crossref.mjs";
 import { checkReferences } from "../src/check.mjs";
+
+const handler = (request) => onRequest({ request });
 
 // Any accidental live call fails the test before leaving this process.
 const unexpectedRequests = [];
@@ -186,7 +188,7 @@ test("Crossref URLs stay on the fixed origin and redirects are refused", async (
   await resolveDoi("https://untrusted.example/?secret=value", async (url, options) => {
     assert.equal(new URL(url).origin, "https://api.crossref.org");
     assert.equal(new URL(url).searchParams.get("mailto"), "alignmentandintegration@gmail.com");
-    assert.equal(options.redirect, "error");
+    assert.equal(options.redirect, "manual");
     return new Response(null, { status: 404 });
   });
 });
@@ -265,4 +267,11 @@ test("upstream error text never reaches MCP responses or application logs", asyn
   assert.equal(body.result.isError, true);
   assert.doesNotMatch(JSON.stringify(body), /private upstream text|pasted reference/);
   assert.deepEqual(logs, []);
+});
+
+test("lookups use a redirect mode Cloudflare accepts, and a redirect still fails", async () => {
+  await assert.rejects(resolveDoi("10.1/x", async (_url, options) => {
+    assert.equal(options.redirect, "manual");
+    return new Response(null, { status: 302, headers: { Location: "https://elsewhere.example/" } });
+  }), LookupError);
 });
