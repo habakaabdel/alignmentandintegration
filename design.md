@@ -146,9 +146,9 @@ The never lines from the sections below, in one place. Each line names the secti
 | `/anchor/` | none | none. One small scoped `<style>` block for the never list, which reuses `.builds` rows without headings. Hero, `.steps` and `.builds` only |
 | `/neural-networks/` | none | none. One small scoped `<style>` block for the film frame (`.film`), a 16 by 9 still with a play mark that becomes the YouTube player on click. Hero and three films only |
 | `/the-whole-picture/` | none | none. The same scoped `<style>` block for the film frame (`.film`) as `/neural-networks/`. Hero and one film only |
-| `/community-social-services/`, `/ai-readiness/`, `/ai-readiness/start/` | Retired 2 November 2026 on Abdel's word; 301 to `/reporting/` and the home page in `netlify.toml`. | |
+| `/community-social-services/`, `/ai-readiness/`, `/ai-readiness/start/` | Retired 2 November 2026 on Abdel's word; 301 to `/reporting/` and the home page in `_redirects`. | |
 
-`/organizations/` and `/videos/` answer 301 to `/reporting/` and `/video/` from `netlify.toml`; the sample diagnosis keeps its old path, so the organizations rule is exact rather than a splat.
+`/organizations/` and `/videos/` answer 301 to `/reporting/` and `/video/` from `_redirects`; the sample diagnosis keeps its old path, so the organizations rule is exact rather than a splat.
 
 No page has a background scene. The fluid wave canvas (`#nature-canvas`), the home ecosystem (`eco.js`, Three.js) and the demos scene (`scene.js`) were removed on 2026-11-07 on Abdel's approval: ambient motion where nothing changes is tell 13 in the web-design-tells checklist. Do not add a background scene back.
 
@@ -201,7 +201,7 @@ Theme blocks on `body[data-theme="..."]` in use today:
 
 `ai-readiness` also sets `--row-tint` inline on its page, and the landing page sets the motion kit's `--fill` and `--stroke` on its `body[data-theme]`.
 
-`styles.css` still holds `enterprise` and `small-business` theme blocks (the `students` theme and its bordered-card treatment were deleted on 2026-11-07). No page uses them; those URLs now redirect in `netlify.toml`.
+`styles.css` still holds `enterprise` and `small-business` theme blocks (the `students` theme and its bordered-card treatment were deleted on 2026-11-07). No page uses them; those URLs now redirect in `_redirects`.
 
 Rules:
 - A theme block reassigns tokens only. `--ink` and `--ink-muted` never move.
