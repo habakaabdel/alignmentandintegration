@@ -14,6 +14,7 @@ const SPACING_MS = 350; // Conservative pacing for the three-per-second list lim
 const MAX_IN_FLIGHT = 3;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const RETRIES = 2;
+const MAX_PAUSE_MS = 3000;
 
 export class LookupError extends Error {}
 
@@ -23,13 +24,17 @@ let nextSlot = 0;
 let inFlight = 0;
 let cooldownUntil = 0;
 async function turn(signal) {
-  signal?.throwIfAborted();
-  const now = Date.now();
-  if (now < cooldownUntil) throw new LookupError("Crossref is busy");
-  const wait = Math.max(0, nextSlot - now);
-  nextSlot = Math.max(now, nextSlot) + SPACING_MS;
-  if (wait) await sleep(wait, undefined, { signal });
-  if (Date.now() < cooldownUntil) throw new LookupError("Crossref is busy");
+  // Wait out a short pause and queue behind it: one 429 must not fail the rest
+  // of the list. A long pause still fails at once.
+  for (;;) {
+    signal?.throwIfAborted();
+    const now = Date.now();
+    if (cooldownUntil - now > MAX_PAUSE_MS) throw new LookupError("Crossref is busy");
+    const slot = Math.max(now, nextSlot, cooldownUntil);
+    nextSlot = slot + SPACING_MS;
+    if (slot > now) await sleep(slot - now, undefined, { signal });
+    if (Date.now() >= cooldownUntil) return;
+  }
 }
 
 function retryDelay(res, attempt) {
@@ -63,7 +68,7 @@ async function get(url, fetchImpl, signal) {
           const delay = retryDelay(res, attempt);
           if (!fetchImpl) cooldownUntil = Math.max(cooldownUntil, Date.now() + delay);
           // Long Retry-After values must not keep a synchronous function alive.
-          if (attempt >= RETRIES || delay > 3000) throw new LookupError("Crossref is busy");
+          if (attempt >= RETRIES || delay > MAX_PAUSE_MS) throw new LookupError("Crossref is busy");
         } else {
           if (!res.ok) throw new LookupError(`Crossref answered ${res.status}`);
           const data = await readJsonBody(res, MAX_RESPONSE_BYTES, attemptSignal);
@@ -76,7 +81,6 @@ async function get(url, fetchImpl, signal) {
         clearTimeout(timer);
         if (res?.body && !res.bodyUsed) void res.body.cancel().catch(() => {});
       }
-      if (!fetchImpl) await sleep(Math.max(0, cooldownUntil - Date.now()), undefined, { signal });
     }
   } catch (error) {
     if (error instanceof LookupError) throw error;

@@ -216,6 +216,22 @@ test("long Retry-After values stop retries and pause the warm instance", async (
   assert.equal(calls, 1);
 });
 
+test("one short 429 delays the rest of a list instead of failing it", async (t) => {
+  const client = await import("../src/crossref.mjs?short-pause-test");
+  const starts = [];
+  t.mock.method(globalThis, "fetch", async () => {
+    starts.push(Date.now());
+    if (starts.length === 1) return new Response(null, { status: 429 });
+    return Response.json({ message: { items: [] } });
+  });
+  const results = await Promise.all(Array.from({ length: 3 }, () => client.search("title")));
+  await client.search("later reference");
+  assert.equal(results.length, 3);
+  assert.equal(starts.length, 5);
+  assert.ok(starts[1] - starts[0] >= 990, "the pause is respected");
+  for (let i = 2; i < starts.length; i++) assert.ok(starts[i] - starts[i - 1] >= 300, "still paced after the pause");
+});
+
 test("HTTP-date Retry-After values are respected", async () => {
   let calls = 0;
   await assert.rejects(search("title", 5, async () => {
