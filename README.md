@@ -61,4 +61,4 @@ npx serve .
 
 ## Deploy
 
-Cloudflare Pages (project `alignmentandintegration`) deploys `main` on every push: build command `npm ci`, output the repo root, no preview builds. Redirects are in `_redirects`, security headers in `_headers`; the old-domain redirect, the hidden source files and the forms are in `functions/_middleware.js`, and `/mcp` is `functions/mcp.js`. The form settings (`BREVO_API_KEY`, `FORM_TO`, `FORM_FROM`) are set on the project, never here. Custom domain: alignmentandintegration.com.
+Cloudflare Pages (project `alignmentandintegration`) deploys `main` on every push: build command `npm ci`, output the repo root. Other branches get their own preview address, marked noindex, where the forms have no settings and cannot send. Redirects are in `_redirects`, security headers in `_headers`; the old-domain redirect, the hidden source files and the forms are in `functions/_middleware.js`, and `/mcp` is `functions/mcp.js`. The form settings (`BREVO_API_KEY`, `FORM_TO`, `FORM_FROM`) are set on the project, never here. Custom domain: alignmentandintegration.com.
