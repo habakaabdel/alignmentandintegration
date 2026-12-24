@@ -193,7 +193,7 @@
         <li>Data Dictionary page, version 105, updated 21 September 2026. The PDS 2.0 element list used for matching.</li>
         <li>Mapping &amp; Data Transformation (PDS 1.0 to PDS 2.0), updated 23 June 2026. Requires mapping sign-off with clinical and technical approval.</li>
       </ol>
-      <p class="im-sources-note">Matches between PDS 1.0 codes and PDS 2.0 elements are by element name. They are confirmed against Ontario Health's Logical Data Dictionary before sign-off. <a href="https://confluence.camh.ca/display/PDS" rel="noopener">MHA PDS Resource Hub</a></p>
+      <p class="im-sources-note">Matches between PDS 1.0 codes and PDS 2.0 elements were checked on 23 December 2026 against Ontario Health's Logical Data Dictionary, version 0.9.4, and its PDS 1.0 to 2.0 mapping document. <a href="https://confluence.camh.ca/display/PDS" rel="noopener">MHA PDS Resource Hub</a></p>
 
       <div class="actions" style="margin-top: var(--s6);">
         <a class="btn btn-primary" href="/#contact">
@@ -273,12 +273,12 @@ const E = {
   gen:  { c: "Gender identity", v1: "DE04.007", v2: "1.2.6", n2: "Gender Identity", s: "ok" },
   hou:  { c: "Housing status", v1: "DE04.017", v2: "1.2.13", n2: "Housing Status", s: "ok" },
   emp:  { c: "Employment status", v1: "DE04.014", v2: "1.2.12", n2: "Employment Status", s: "ok" },
-  eth:  { c: "Ethnicity", v1: "DE04.002", v2: "1.2.1", n2: "Racial Group (nearest)", s: "check",
-          note: "PDS 2.0 has no element named Ethnicity. Racial Group is the nearest match, but race and ethnicity are different questions, so counts may not carry over." },
-  inc:  { c: "Personal income source", v1: "DE04.015", v2: "1.2.15", n2: "Income Supporting (nearest)", s: "check",
-          note: "Renamed or redefined in PDS 2.0. The permissible values need checking before last year's figures are compared with this year's." },
-  hhi:  { c: "Total household income", v1: "DE04.018", v2: "1.2.14", n2: "Income Amount (nearest)", s: "check",
-          note: "PDS 2.0 lists Income Amount. Whether it is household or personal income is not stated in the element list." },
+  eth:  { c: "Ethnicity", v1: "DE04.002", v2: "none", n2: "Not in PDS 2.0", s: "gap",
+          note: "PDS 2.0 has no Ethnicity element. Racial Group (1.2.1) is a different question, and Ontario Health provides no mapping from Ethnicity to it." },
+  inc:  { c: "Personal income source", v1: "DE04.015", v2: "none", n2: "Not in PDS 2.0", s: "gap",
+          note: "PDS 2.0 removes Personal Income Source. Income Supporting (1.2.15) counts the people an income supports, not where the income comes from." },
+  hhi:  { c: "Total household income", v1: "DE04.018", v2: "1.2.14", n2: "Income Amount", s: "ok",
+          note: "Replaces Total Household Income. PDS 2.0 defines it as total family income before taxes last year, among adults 16 and older." },
   mar:  { c: "Marital status", v1: "DE04.016", v2: "none", n2: "Not in the PDS 2.0 element list", s: "gap",
           note: "This metric has nothing to count from under PDS 2.0 as published. Either Ontario Health retires the chart or the agency keeps the field for its own use only." }
 };
